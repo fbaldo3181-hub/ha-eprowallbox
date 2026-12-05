@@ -172,7 +172,7 @@ SENSOR_DESCRIPTIONS: tuple[EprowallboxSensorDescription, ...] = (
         suggested_display_precision=1,
         offset=-273.15,
     ),
-    # ---- Tensions (mV -> V) ----
+    # ---- Tensions (float32 déjà exprimé en V, cf. tableau de la doc Modbus) ----
     *_per_phase(
         "voltage",
         "Voltage",
@@ -180,7 +180,6 @@ SENSOR_DESCRIPTIONS: tuple[EprowallboxSensorDescription, ...] = (
         device_class=SensorDeviceClass.VOLTAGE,
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
-        scale=0.001,
     ),
     # ---- THD tension ----
     *_per_phase(
@@ -241,7 +240,7 @@ SENSOR_DESCRIPTIONS: tuple[EprowallboxSensorDescription, ...] = (
         "Active Energy",
         native_unit_of_measurement=UnitOfEnergy.WATT_HOUR,
         device_class=SensorDeviceClass.ENERGY,
-        state_class=SensorStateClass.TOTAL_INCREASING,
+        state_class=SensorStateClass.TOTAL,
         suggested_display_precision=1,
     ),
     # ---- Énergies réactives ----
@@ -249,7 +248,7 @@ SENSOR_DESCRIPTIONS: tuple[EprowallboxSensorDescription, ...] = (
         "reactive_energy",
         "Reactive Energy",
         native_unit_of_measurement="varh",
-        state_class=SensorStateClass.TOTAL_INCREASING,
+        state_class=SensorStateClass.TOTAL,
         suggested_display_precision=1,
     ),
 )

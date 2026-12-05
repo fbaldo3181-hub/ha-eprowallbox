@@ -37,6 +37,10 @@ _ERRORS = (ModbusException, OSError, TimeoutError)
 
 _WORDS = {"uint16": 1, "uint32": 2, "float32": 2}
 
+# Valeur « non disponible » renvoyée par la borne sur les registres uint32
+# (ex. CHARGE_TIME vaut 0xFFFFFFFF quand aucune session n'est en cours).
+UINT32_INVALID = 0xFFFFFFFF
+
 
 @dataclass(frozen=True)
 class Register:
@@ -115,10 +119,11 @@ def _decode(register: Register, words: list[int]) -> Any:
     if register.data_type == "uint16":
         return words[0]
     if register.data_type == "uint32":
-        return (words[0] << 16) | words[1]
+        value = (words[0] << 16) | words[1]
+        return None if value == UINT32_INVALID else value
     if register.data_type == "float32":
         value = struct.unpack(">f", struct.pack(">HH", words[0], words[1]))[0]
-        return None if math.isnan(value) else value
+        return None if not math.isfinite(value) else value
     raise ValueError(f"Unsupported data type: {register.data_type}")
 
 
@@ -193,6 +198,13 @@ class TemplateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 else:
                     self._failed_keys.discard(register.key)
                     self._values[register.key] = _decode(register, response.registers)
+                    _LOGGER.debug(
+                        "Read %s (register %s): raw=%s -> %s",
+                        register.key,
+                        register.address,
+                        response.registers,
+                        self._values[register.key],
+                    )
 
                 self._next_due[register.key] = time.monotonic() + register.interval
                 await asyncio.sleep(MESSAGE_WAIT)
