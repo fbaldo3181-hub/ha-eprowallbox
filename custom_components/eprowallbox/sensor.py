@@ -46,6 +46,9 @@ class EprowallboxSensorDescription(SensorEntityDescription):
 
     scale: float = 1
     offset: float = 0
+    # Valeur minimale plausible : en dessous, la mesure est ignorée (état
+    # « inconnu ») pour ne pas polluer les statistiques long terme.
+    min_valid: float | None = None
 
 
 def _per_phase(
@@ -238,18 +241,22 @@ SENSOR_DESCRIPTIONS: tuple[EprowallboxSensorDescription, ...] = (
     *_per_phase(
         "active_energy",
         "Active Energy",
-        native_unit_of_measurement=UnitOfEnergy.WATT_HOUR,
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         device_class=SensorDeviceClass.ENERGY,
-        state_class=SensorStateClass.TOTAL,
-        suggested_display_precision=1,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        min_valid=0,
+        suggested_display_precision=3,
+        scale=0.001,  # Wh -> kWh
     ),
     # ---- Énergies réactives ----
     *_per_phase(
         "reactive_energy",
         "Reactive Energy",
-        native_unit_of_measurement="varh",
-        state_class=SensorStateClass.TOTAL,
-        suggested_display_precision=1,
+        native_unit_of_measurement="kvarh",
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        min_valid=0,
+        suggested_display_precision=3,
+        scale=0.001,  # varh -> kvarh
     ),
 )
 
@@ -302,10 +309,17 @@ class EprowallboxSensor(CoordinatorEntity[TemplateCoordinator], SensorEntity):
 
         scale = self.entity_description.scale
         offset = self.entity_description.offset
-        if scale == 1 and offset == 0:
-            return value
+        if scale != 1 or offset != 0:
+            try:
+                value = float(value) * scale + offset
+            except (TypeError, ValueError):
+                return None
 
-        try:
-            return float(value) * scale + offset
-        except (TypeError, ValueError):
-            return None
+        minimum = self.entity_description.min_valid
+        if minimum is not None:
+            try:
+                if float(value) < minimum:
+                    return None
+            except (TypeError, ValueError):
+                return None
+        return value

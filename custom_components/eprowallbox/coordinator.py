@@ -250,6 +250,10 @@ class TemplateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             if register.address in written:
                 self._next_due[register.key] = 0
 
+    def force_refresh_key(self, key: str) -> None:
+        """Relire ce registre au prochain rafraîchissement."""
+        self._next_due[key] = 0
+
     async def async_shutdown(self) -> None:
         """Fermer la connexion Modbus."""
         await super().async_shutdown()
