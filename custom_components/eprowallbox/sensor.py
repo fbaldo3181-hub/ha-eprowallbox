@@ -49,6 +49,9 @@ class EprowallboxSensorDescription(SensorEntityDescription):
     # Valeur minimale plausible : en dessous, la mesure est ignorée (état
     # « inconnu ») pour ne pas polluer les statistiques long terme.
     min_valid: float | None = None
+    # La borne renvoie certaines grandeurs (puissance apparente, énergie
+    # active) avec un signe inversé : on en prend la valeur absolue.
+    absolute: bool = False
 
 
 def _per_phase(
@@ -236,6 +239,7 @@ SENSOR_DESCRIPTIONS: tuple[EprowallboxSensorDescription, ...] = (
         device_class=SensorDeviceClass.APPARENT_POWER,
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=0,
+        absolute=True,
     ),
     # ---- Énergies actives ----
     *_per_phase(
@@ -247,6 +251,7 @@ SENSOR_DESCRIPTIONS: tuple[EprowallboxSensorDescription, ...] = (
         min_valid=0,
         suggested_display_precision=3,
         scale=0.001,  # Wh -> kWh
+        absolute=True,
     ),
     # ---- Énergies réactives ----
     *_per_phase(
@@ -312,6 +317,12 @@ class EprowallboxSensor(CoordinatorEntity[TemplateCoordinator], SensorEntity):
         if scale != 1 or offset != 0:
             try:
                 value = float(value) * scale + offset
+            except (TypeError, ValueError):
+                return None
+
+        if self.entity_description.absolute:
+            try:
+                value = abs(float(value))
             except (TypeError, ValueError):
                 return None
 
