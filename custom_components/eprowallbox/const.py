@@ -16,4 +16,4 @@ DEFAULT_FRAMER = FRAMER_SOCKET
 
 FRONTEND_SCRIPT_URL = f"/{DOMAIN}/{DOMAIN}-card.js"
 # À incrémenter avec la version de la carte pour contourner le cache du navigateur
-FRONTEND_VERSION = "0.3.0"
+FRONTEND_VERSION = "0.3.1"
