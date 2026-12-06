@@ -166,8 +166,10 @@ SENSOR_DESCRIPTIONS: tuple[EprowallboxSensorDescription, ...] = (
         key="charge_time",
         name="Charge Time",
         native_unit_of_measurement=UnitOfTime.SECONDS,
+        suggested_unit_of_measurement=UnitOfTime.HOURS,
         device_class=SensorDeviceClass.DURATION,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=2,
     ),
     EprowallboxSensorDescription(
         key="temperature",  # registre en kelvin -> °C

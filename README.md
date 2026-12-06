@@ -7,7 +7,9 @@ A Home Assistant integration for eProWallbox chargers, using the wallbox's **Mod
 
 > This integration and the author are not affiliate to eSolutions-charging nor free2move. eSolutions-charging and free2move are registered trademarks.
 
-> ⚠️ This integration has been tested with eProWallbox Move only. It should work with other models using Modbus implementation but the entitie may be at different addresses.
+> ⚠️ This integration has been tested with eProWallbox Move only (firmware version 3.10.1-3). It should work with other models using Modbus implementation but the entitie may be at different addresses. Please check the [reference document](https://www.free2movecharge.eu/content/dam/stellantis/free2movecharge/master/manuals/07-26/eprowallbox-family/family-installer/eProWallbox-Move-Modbus-communication-map-V12023-1.pdf) used to build this integration, if it fit to your model.
+
+>ℹ️ To get the communication working well with modubus interface you may need to use a gateway like [this one](https://www.fr-ebyte.com/products/NA111-M) and use it own http adress and port instead of the eProwallbox one
 
 ## Features
 
@@ -24,14 +26,14 @@ A Home Assistant integration for eProWallbox chargers, using the wallbox's **Mod
 ## Requirements
 
 - Modbus TCP enabled on the wallbox and reachable from Home Assistant (default port `502`, unit ID `1`)
-- A fixed IP address (or DHCP reservation) for the wallbox is recommended
+- A fixed IP address (or DHCP reservation) for the wallbox (or gateway) is recommended
 
 ## Installation via HACS
 
 1. Open HACS in Home Assistant
 2. Go to Integrations
 3. Search for "eProWallbox"
-4. Install and restart Home Assistant
+4. Install it as `integration` and restart Home Assistant
 
 ## Manual Installation
 
