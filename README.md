@@ -5,6 +5,8 @@ A Home Assistant integration for eProWallbox chargers, using the wallbox's **Mod
 [![HACS Default](https://img.shields.io/badge/HACS-Default-blue.svg)](https://github.com/hacs/integration)
 [![HA Version](https://img.shields.io/badge/Home%20Assistant-2025.7%2B-blue.svg)](https://www.home-assistant.io/)
 
+![logo](https://raw.githubusercontent.com/fbaldo3181-hub/ha-eprowallbox/refs/heads/main/custom_components/eprowallbox/brand/icon.png)
+
 > This integration and the author are not affiliate to eSolutions-charging nor free2move. eSolutions-charging and free2move are registered trademarks.
 
 > ⚠️ This integration has been tested with eProWallbox Move only (firmware version 3.10.1-3). It should work with other models using Modbus implementation but the entitie may be at different addresses. Please check the [reference document](https://www.free2movecharge.eu/content/dam/stellantis/free2movecharge/master/manuals/07-26/eprowallbox-family/family-installer/eProWallbox-Move-Modbus-communication-map-V12023-1.pdf) used to build this integration, if it fit to your model.
@@ -115,6 +117,8 @@ The eProWallbox device is detected automatically. Options:
 | `show_phases` | Show per-phase voltage / current / power | `true` |
 | `show_details` | Show charge time, energy counter, limits and temperature | `true` |
 | `entities` | Manual overrides, e.g. `charging_enabled: switch.my_switch` | – |
+
+![preview](https://raw.githubusercontent.com/fbaldo3181-hub/ha-eprowallbox/refs/heads/main/custom_components/eprowallbox/brand/card.png)
 
 ## Troubleshooting
 
